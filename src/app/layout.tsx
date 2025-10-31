@@ -1,16 +1,13 @@
+import Navbar from "@/components/Navbar";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from 'next/font/local';
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const delightFont = localFont({
+  src: "../../public/fonts/delight-regular.woff2",
+  display: "swap",
+  variable: "--font-delight"
+})
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -19,15 +16,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html lang="en" className={`${delightFont.className}`}>
+      <body className="min-h-screen flex flex-col">
+        <Navbar />
+        <main className="flex-1 pt-16">{children}</main>
       </body>
     </html>
   );
