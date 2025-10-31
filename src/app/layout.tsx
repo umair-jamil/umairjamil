@@ -3,8 +3,29 @@ import type { Metadata } from "next";
 import localFont from 'next/font/local';
 import "./globals.css";
 
-const delightFont = localFont({
-  src: "../../public/fonts/delight-regular.woff2",
+const delightRegularFont = localFont({
+  src: [
+    {
+      path: '../../public/fonts/delight-regular.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/delight-medium.woff2',
+      weight: '500',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/delight-bold.woff2',
+      weight: '700',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/delight-black.woff2',
+      weight: '900',
+      style: 'normal',
+    },
+  ],
   display: "swap",
   variable: "--font-delight"
 })
@@ -20,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${delightFont.className}`}>
+    <html lang="en" className={`${delightRegularFont.className}`}>
       <body className="min-h-screen flex flex-col">
         <Navbar />
         <main className="flex-1 pt-16">{children}</main>
