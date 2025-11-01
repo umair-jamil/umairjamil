@@ -20,7 +20,7 @@ export default function Navbar() {
                     href="/"
                     className="text-2xl sm:text-3xl font-bold text-gray-900 hover:text-gray-700 transition-colors"
                 >
-                    Muhammad Umair Jamil
+                    M.Umair Jamil
                 </Link>
 
                 <div className="flex space-x-6 sm:space-x-8">

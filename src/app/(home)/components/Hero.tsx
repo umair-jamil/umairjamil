@@ -7,7 +7,7 @@ import Link from "next/link";
 export default function HeroSection() {
     return <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[calc(100vh-80px)]">
         <div className="flex items-center justify-center p-8 bg-[#212020]">
-            <div className="text-white p-4 sm:p-6 lg:p-8 animate-fade-in-up">
+            <div className="text-white p-4 sm:p-6 lg:p-8 fade-in-up">
                 <div className="flex flex-col space-y-4 sm:space-y-6 ">
                     {/* image */}
                     <div className="relative w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-md overflow-hidden mx-auto sm:mx-0">
@@ -45,7 +45,7 @@ export default function HeroSection() {
         </div>
         {/* testimonials */}
         <div className="bg-white flex flex-col justify-start pt-8 p-4 sm:p-6 lg:p-8 space-y-4 -mt-2">
-            <div className="p-4 sm:p-6 lg:p-8 animate-fade-in-up -mt-2">
+            <div className="p-4 sm:p-6 lg:p-8 fade-in-up -mt-2">
 
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 sm:mb-6">Testimonials</h2>
                 <div className="space-y-6">

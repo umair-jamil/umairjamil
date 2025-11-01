@@ -17,3 +17,20 @@ body {
   color: var(--foreground);
   font-family: var(--font-delight);
 }
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Use a utility-like class */
+.fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}

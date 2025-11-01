@@ -37,4 +37,4 @@ export const workExperiences: Array<WorkExperience> = [
             "• Leading AI-driven backend development and integrating large language models into production systems. • Built scalable Django and FastAPI-based services with PostgreSQL and AWS. • Worked on LLM evaluation, fine-tuning, and API integrations for business automation. • Contributed to building internal tools and dashboards using Next.js for analytics and monitoring. • Focused on improving product performance, scalability, and user experience through clean architecture and optimized AI pipelines.",
         skills: ["Python", "LLM", "Django", "PostgreSQL", "Docker", "AWS", "OLLAMA", "RAG", "Prompt Engineering", "API Development", "CI/CD", "Next.js"],
     },
-];
+].reverse();
