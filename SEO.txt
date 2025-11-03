@@ -1,0 +1,10 @@
+SEO:
+- Technical SEO (Fast, Responsive and easily accessible)
+- On-Page SEO (Optimizing the content, images, and keywords on the website)
+- Off-Page SEO (Building Authority - using backlinks, etc)
+
+-> Add your website to Google Search Console.
+-> Keep the `slugs` simple like `nextjs-seo-tips`
+-> Add "Redirects" - so you keep your position. So you do not lose your audience.
+-> Make your website responsive to all devices.
+-> Compress images - WEBP, AVIF are preferred.
