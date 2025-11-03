@@ -61,8 +61,10 @@ async function getBlogData(slug: string) {
 
 export default function BlogLayout({
     children,
+    params,
 }: {
     children: React.ReactNode;
+    params: { slug: string };
 }) {
 
     return (
