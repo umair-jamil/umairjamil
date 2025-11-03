@@ -6,13 +6,26 @@ import { usePathname } from 'next/navigation';
 export default function Navbar() {
     const pathname = usePathname();
 
+    // ✅ Define valid pages
     const navLinks = [
         { href: '/', label: 'Home' },
-        { href: '/blogs', label: 'Blogs' },
+        { href: '/blog', label: 'Blogs' },
         { href: '/products', label: 'Products' },
         { href: '/papershelf', label: 'Papershelf' },
     ];
 
+    // ✅ If the current path doesn’t match any valid route → hide navbar (404 page)
+    const isValidPath = navLinks.some((link) => pathname === link.href);
+    const isHomeOrSubpage =
+        pathname === '/' ||
+        pathname.startsWith('/blog/') ||
+        pathname.startsWith('/products/') ||
+        pathname.startsWith('/papershelf/');
+
+    // Hide if not matching valid path
+    if (!isValidPath && !isHomeOrSubpage) {
+        return null;
+    }
     return (
         <nav className="border-b border-gray-200 bg-white">
             <div className="container mx-auto px-4 py-4 flex items-center justify-between">
