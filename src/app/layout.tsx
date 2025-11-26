@@ -6,6 +6,7 @@ import "./globals.css";
 
 const MetaHead = () => (
   <Head>
+    <script src="https://analytics.ahrefs.com/analytics.js" data-key="Iqc/g8/RM2jf1G2BWYAZlw" async></script>
     <meta
       name="description"
       content="AI Engineer & Software Product Builder specializing in Python, Django, Node.js, and LLM integrations. Building scalable, intelligent systems for modern businesses."
