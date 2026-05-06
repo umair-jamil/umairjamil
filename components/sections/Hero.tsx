@@ -17,7 +17,7 @@ export function Hero() {
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6 md:px-12 text-center">
-       <GridPattern
+      <GridPattern
         width={40}
         height={40}
         x={-1}
@@ -36,7 +36,7 @@ export function Hero() {
           transition: "background 0.3s ease",
         }}
       />
-      
+
       {/* Ambient glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150 bg-[#fb5513]/5 rounded-full blur-[120px] pointer-events-none" />
 
@@ -58,7 +58,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-primary-text leading-[1.1] tracking-tighter mb-6"
         >
-         Umair Jamil<span className="text-primary">.</span>
+          Umair Jamil<span className="text-primary">.</span>
         </motion.h1>
 
         <motion.h2
@@ -76,8 +76,8 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="text-neutral-400 text-lg md:text-lg max-w-2xl leading-tighter mb-10"
         >AI engineer specializing in backend and mobile systems, building intelligent workflows that enhance product experiences.
-4+ years delivering scalable, reliable architectures with a focus on real-world performance.
-</motion.p>
+          4+ years delivering scalable, reliable architectures with a focus on real-world performance.
+        </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 40 }}
