@@ -1,16 +1,27 @@
 "use client";
 import { useState, useEffect } from "react";
 
+const throttle = (func: Function, limit: number) => {
+  let inThrottle: boolean;
+  return function (this: any, ...args: any[]) {
+    if (!inThrottle) {
+      func.apply(this, args);
+      inThrottle = true;
+      setTimeout(() => (inThrottle = false), limit);
+    }
+  };
+};
+
 export function MouseGradient() {
   // Start off-screen to avoid a flash on load
   const [pos, setPos] = useState({ x: -1000, y: -1000 });
 
   useEffect(() => {
-    const handleMove = (e: MouseEvent) => {
+    const handleMove = throttle((e: MouseEvent) => {
       setPos({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener("mousemove", handleMove);
-    return () => window.removeEventListener("mousemove", handleMove);
+    }, 50);
+    window.addEventListener("mousemove", handleMove as EventListener);
+    return () => window.removeEventListener("mousemove", handleMove as EventListener);
   }, []);
 
   return (

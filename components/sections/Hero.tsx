@@ -6,13 +6,24 @@ import GridPattern from "../ui/Grid";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
+const throttle = (func: Function, limit: number) => {
+  let inThrottle: boolean;
+  return function (this: any, ...args: any[]) {
+    if (!inThrottle) {
+      func.apply(this, args);
+      inThrottle = true;
+      setTimeout(() => (inThrottle = false), limit);
+    }
+  };
+};
+
 export function Hero() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    const handleMove = (e: MouseEvent) => setMousePos({ x: e.clientX, y: e.clientY });
-    window.addEventListener("mousemove", handleMove);
-    return () => window.removeEventListener("mousemove", handleMove);
+    const handleMove = throttle((e: MouseEvent) => setMousePos({ x: e.clientX, y: e.clientY }), 50);
+    window.addEventListener("mousemove", handleMove as EventListener);
+    return () => window.removeEventListener("mousemove", handleMove as EventListener);
   }, []);
 
   return (
