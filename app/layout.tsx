@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
-const figtree = Figtree({
+const figtree = Instrument_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-figtree",
+  variable: "--font-instrument-sans",
 });
 
 export const metadata: Metadata = {

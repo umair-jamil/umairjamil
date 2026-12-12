@@ -1,7 +1,7 @@
 export type WorkItem = {
   title: string;
   description: string;
-  // Add a live URL here to make the link icon navigate to it.
+  // Add a live URL here to make the whole tile clickable.
   // Leave empty to show a disabled icon.
   href?: string;
 };

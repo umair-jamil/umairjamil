@@ -21,31 +21,40 @@ export default function Home() {
       </p>
 
       <section id="work">
-        <h2>Selected Work</h2>
+        <h2>Projects</h2>
 
-        {work.map((item) => (
-          <div className="row" key={item.title}>
-            <div>
-              <b>{item.title}</b>
-              <span>{item.description}</span>
-            </div>
-            {item.href ? (
-              <a
-                className="link-icon"
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit ${item.title}`}
+        {work.map((item) => {
+          const content = (
+            <>
+              <div>
+                <b>{item.title}</b>
+                <span>{item.description}</span>
+              </div>
+              <div
+                className={item.href ? "link-icon" : "link-icon disabled"}
+                aria-hidden="true"
               >
                 <ArrowIcon />
-              </a>
-            ) : (
-              <div className="link-icon disabled" aria-hidden="true">
-                <ArrowIcon />
               </div>
-            )}
-          </div>
-        ))}
+            </>
+          );
+
+          return item.href ? (
+            <a
+              className="row project-link"
+              key={item.title}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {content}
+            </a>
+          ) : (
+            <div className="row" key={item.title}>
+              {content}
+            </div>
+          );
+        })}
       </section>
 
       <section id="experience">
