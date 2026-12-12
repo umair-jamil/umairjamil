@@ -67,7 +67,20 @@ export default function Home() {
               key={item.company}
             >
               <div className="exp-head">
-                <b>{item.company}</b>
+                <b>
+                  {item.href ? (
+                    <a
+                      className="company-link"
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item.company}
+                    </a>
+                  ) : (
+                    item.company
+                  )}
+                </b>
                 <span className="exp-status">{item.status}</span>
               </div>
               <span className="exp-desc">

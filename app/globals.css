@@ -184,6 +184,21 @@ section {
   font-weight: 600;
 }
 
+.company-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.company-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.company-link:visited {
+  color: inherit;
+}
+
 .exp-status {
   flex-shrink: 0;
   color: var(--muted);

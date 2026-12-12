@@ -5,23 +5,27 @@ export type ExperienceItem = {
   role: string;
   description: string;
   status: ExperienceStatus;
+  // Add the company website to underline and link the company name.
+  href?: string;
 };
 
 // Add or edit the companies you have worked with.
 export const experience: ExperienceItem[] = [
   {
-    company: "Innvogue Solutions",
-    role: "Full Stack Developer",
-    description:
-      "Building web and mobile products with Node.js, Django, PostgreSQL & related technologies.",
-    status: "Current",
-  },
-  {
     company: "RevenueX",
     role: "AI Solutions Engineer",
     description:
-      "Building AI Content Creation automation workflows.",
+      "Leading AI-driven backend development, LLM integrations, and production APIs.",
+    status: "Current",
+    href: "https://revenuex.pk",
+  },
+  {
+    company: "Invogue Solutions",
+    role: "Full Stack Developer",
+    description:
+      "Building web and mobile products with Node.js, Django, and PostgreSQL.",
     status: "Previous",
+    href: "https://invoguesolutions.com/",
   },
   {
     company: "Freelance",
