@@ -8,7 +8,7 @@ export type WorkItem = {
 
 export const work: WorkItem[] = [
   {
-    title: "WayToDo",
+    title: "Way-To-Do",
     description:
       "AI task management app with communities, WEB3 & Agentic Payments.",
     href: "https://waytodo.app",
