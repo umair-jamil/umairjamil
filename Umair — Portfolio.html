@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Umair — Software Engineer & Founder</title>
+<meta name="claude:search" content="A minimal one-page personal portfolio for Umair, a software engineer and founder. It shows a short intro, a few things he is building, his main tools, and an email contact with a copy button. Similar to a simple developer landing page.">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#fafaf8;--fg:#141414;--muted:#6b6b66;--line:#e4e4df;--accent:#141414;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#101010;--fg:#f2f2ee;--muted:#8d8d86;--line:#262624;--accent:#f2f2ee}
+}
+:root[data-theme="dark"]{--bg:#101010;--fg:#f2f2ee;--muted:#8d8d86;--line:#262624;--accent:#f2f2ee}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:32px 24px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:96px;font-size:15px}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px}
+nav a:first-child{margin:0;color:var(--fg);font-weight:600}
+nav a:hover{color:var(--fg)}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 20px;font-weight:650}
+.lead{color:var(--muted);font-size:18px;margin:0 0 72px;max-width:520px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;margin:0 0 16px}
+section{margin-bottom:64px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row b{display:block;font-weight:600}
+.row span{color:var(--muted);font-size:15px}
+.tag{white-space:nowrap;font-size:13px;color:var(--muted);padding-top:3px}
+.tag.live{color:var(--fg)}
+.tag.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#2fb344;margin-right:6px;vertical-align:middle}
+.stack{margin:0;color:var(--fg);font-size:16px}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mail a{color:var(--fg);font-size:20px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--fg)}
+button{font:inherit;font-size:14px;color:var(--bg);background:var(--accent);border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+footer{color:var(--muted);font-size:13px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+</style>
+</head>
+<body>
+<main id="top">
+  <nav>
+    <a href="#top">Umair</a>
+    <div><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  </nav>
+
+  <h1>Software engineer building AI products from idea to launch.</h1>
+  <p class="lead">I build mobile apps, backends and AI features end to end. Currently working remotely and building my own startups.</p>
+
+  <section id="work">
+    <h2>Work</h2>
+    <div class="row">
+      <div><b>WayToDo</b><span>AI task management app with community chat and subscriptions.</span></div>
+      <div class="tag live">Building</div>
+    </div>
+    <div class="row">
+      <div><b>Faceless Video Autopilot</b><span>Web app that makes and posts short videos automatically.</span></div>
+      <div class="tag live">Building</div>
+    </div>
+    <div class="row">
+      <div><b>LinkedIn Post Agent</b><span>AI agent that writes LinkedIn posts with matching images.</span></div>
+      <div class="tag">Built</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Stack</h2>
+    <p class="stack">Flutter · Node.js · MongoDB · Docker · Redis · LangGraph</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="mail">
+      <a id="email" href="mailto:you@example.com">you@example.com</a>
+      <button id="copy" type="button">Copy email</button>
+    </div>
+  </section>
+
+  <footer>© 2026 Umair</footer>
+</main>
+<script>
+(function(){
+  var b=document.getElementById('copy'),e=document.getElementById('email');
+  b.addEventListener('click',function(){
+    var t=e.textContent,done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email'},1500)};
+    try{
+      navigator.clipboard.writeText(t).then(done,function(){sel()});
+    }catch(x){sel()}
+    function sel(){var r=document.createRange();r.selectNodeContents(e);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}
+  });
+})();
+</script>
+</body>
+</html>

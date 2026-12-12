@@ -10,9 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // Map font-sans to your SF Pro variable + fallbacks
+        // Map font-sans to the Figtree variable + fallbacks
         sans: [
-          "var(--font-sf-pro)",
+          "var(--font-instrument-sans)",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",

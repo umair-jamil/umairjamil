@@ -1,43 +1,118 @@
-import dynamic from "next/dynamic";
-import { Nav } from "@/components/layout/Nav";
-import { Hero } from "@/components/sections/Hero";
-import { Section, FadeIn } from "@/components/shared/Animations";
-import { Button } from "@/components/ui/Button";
-
-const About = dynamic(() => import("@/components/sections/About").then(mod => ({ default: mod.About })), {
-  loading: () => <div className="h-screen" />,
-});
-const Experience = dynamic(() => import("@/components/sections/Experience").then(mod => ({ default: mod.Experience })), {
-  loading: () => <div className="h-screen" />,
-});
-const Blog = dynamic(() => import("@/components/sections/Blog").then(mod => ({ default: mod.Blog })), {
-  loading: () => <div className="h-screen" />,
-});
+import { CopyEmail } from "@/components/CopyEmail";
+import { work } from "@/data/work";
+import { experience } from "@/data/experience";
+import { disciplines } from "@/data/disciplines";
 
 export default function Home() {
   return (
-    <main className="min-h-scree">
-      <Nav />
-      <Hero />
-      <About />
-      <Experience />
-      <Blog />
+    <main id="top">
+      <nav>
+        <a href="#top">Umair Jamil</a>
+        <div>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
 
-      <Section id="connect" className="flex flex-col items-center text-center">
-        <FadeIn>
-          <p className="text-primary text-sm tracking-[0.2em] uppercase mb-4 font-mono font-medium">What&apos;s Next?</p>
-          <h2 className="text-3xl md:text-5xl font-bold text-primary-text mb-6 tracking-tighter">Let&apos;s connect.</h2>
-          <p className="max-w-2xl text-muted-foreground text-base leading-relaxed mb-8">
-            If you are a Founder, or a Product Enthusiast, I would love to connect with you. Reach out at <a href="mailto:umairjamil348@gmail.com" className="text-primary hover:text-primary/80">umairjamil348@gmail.com</a>.
+      <h1>Software engineer building AI products from idea to launch.</h1>
+      <p className="lead">
+        I build mobile apps, backends and AI features end to end. Currently
+        working remotely and building my own tools & startups.
+      </p>
+
+      <section id="work">
+        <h2>Selected Work</h2>
+
+        {work.map((item) => (
+          <div className="row" key={item.title}>
+            <div>
+              <b>{item.title}</b>
+              <span>{item.description}</span>
+            </div>
+            {item.href ? (
+              <a
+                className="link-icon"
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit ${item.title}`}
+              >
+                <ArrowIcon />
+              </a>
+            ) : (
+              <div className="link-icon disabled" aria-hidden="true">
+                <ArrowIcon />
+              </div>
+            )}
+          </div>
+        ))}
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+
+        <div className="experience">
+          {experience.map((item) => (
+            <div
+              className={`exp-item${item.status === "Current" ? " current" : ""}`}
+              key={item.company}
+            >
+              <div className="exp-head">
+                <b>{item.company}</b>
+                <span className="exp-status">{item.status}</span>
+              </div>
+              <span className="exp-desc">
+                {item.role} — {item.description}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="disciplines">
+        <h2>Disciplines</h2>
+
+        <div className="disciplines">
+          {disciplines.map((item) => (
+            <div className="discipline" key={item.name}>
+              <b>{item.name}</b>
+              <span>{item.description}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <div className="contact-body">
+          <p className="contact-note">
+            Available for select partnerships, product builds, growth
+            consulting, and operational leadership.
           </p>
-          <Button
-            variant="secondary"
-            asChild
-          >
-            <a href="mailto:umairjamil348@gmail.com" >Say Hello →</a>
-          </Button>
-        </FadeIn>
-      </Section>
+          <CopyEmail email="umairjamil348@gmail.com" />
+        </div>
+      </section>
+
+      <footer>© 2026 Umair</footer>
     </main>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7 17 17 7" />
+      <path d="M7 7h10v10" />
+    </svg>
   );
 }
