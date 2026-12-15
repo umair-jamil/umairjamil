@@ -12,20 +12,20 @@ export type ExperienceItem = {
 // Add or edit the companies you have worked with.
 export const experience: ExperienceItem[] = [
   {
-    company: "RevenueX",
-    role: "AI Solutions Engineer",
-    description:
-      "Leading AI-driven backend development, LLM integrations, and production APIs.",
-    status: "Current",
-    href: "https://revenuex.pk",
-  },
-  {
     company: "Invogue Solutions",
     role: "Full Stack Developer",
     description:
       "Building web and mobile products with Node.js, Django, and PostgreSQL.",
-    status: "Previous",
+    status: "Current",
     href: "https://invoguesolutions.com/",
+  },
+  {
+    company: "RevenueX",
+    role: "AI Solutions Engineer",
+    description:
+      "Leading AI-driven backend development, LLM integrations, and production APIs.",
+    status: "Previous",
+    href: "https://revenuex.pk",
   },
   {
     company: "Freelance",
