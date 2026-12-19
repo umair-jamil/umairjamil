@@ -2,8 +2,6 @@ import { CopyEmail } from "@/components/CopyEmail";
 import { work } from "@/data/work";
 import { experience } from "@/data/experience";
 import { disciplines } from "@/data/disciplines";
-import { CraftButton, CraftButtonIcon, CraftButtonLabel } from "@/components/ui/craft-button";
-import { ArrowUpRightIcon } from "lucide-react";
 
 export default function Home() {
   return (
@@ -21,15 +19,6 @@ export default function Home() {
         I build mobile apps, backends and AI features end to end. Currently
         working remotely and building my own tools & startups.
       </p>
-
-      <CraftButton asChild>
-        <a className="!text-primary-foreground mt-4 mb-10" href="#contact">
-          <CraftButtonLabel>Hire me</CraftButtonLabel>
-          <CraftButtonIcon>
-            <ArrowUpRightIcon className="size-3 stroke-2 transition-transform duration-500 group-hover/button:rotate-45" />
-          </CraftButtonIcon>
-        </a>
-      </CraftButton>
 
       <section id="work">
         <h2>Projects</h2>
