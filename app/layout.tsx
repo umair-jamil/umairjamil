@@ -84,6 +84,12 @@ const personJsonLd = {
         "Next.js",
       ],
       worksFor: { "@type": "Organization", name: "Invogue Solutions", url: "https://invoguesolutions.com/" },
+      sameAs: [
+        "https://web.facebook.com/iumairjamil/",
+        "https://www.linkedin.com/in/umairjameel/",
+        "https://x.com/iumairjameel",
+        "https://www.instagram.com/iumairjamil/",
+      ],
     },
   ],
 };
