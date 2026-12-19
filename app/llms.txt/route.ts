@@ -3,9 +3,9 @@ const body = `# Umair Jamil
 > Umair Jamil is a software engineer and founder building AI products from idea to launch: mobile apps, backends and AI features end to end. Currently working remotely and building his own tools and startups.
 
 ## Work
-- [Invogue Solutions](https://invoguesolutions.com/) (current): Full Stack Developer. Web and mobile products with Node.js, Django and PostgreSQL.
+- [Invogue Solutions](https://invoguesolutions.com/) (current): Full Stack Developer. Web and mobile products, backends and databases.
 - [RevenueX](https://revenuex.pk) (previous): AI Solutions Engineer. AI-driven backend development, LLM integrations and production APIs.
-- Freelance (previous): Mobile App Developer. Cross-platform Flutter and React Native apps for clients.
+- Freelance (previous): Mobile App Developer. Cross-platform mobile apps for clients.
 
 ## Projects
 - [Way-To-Do](https://waytodo.app): AI task management app with communities, Web3 and agentic payments.
