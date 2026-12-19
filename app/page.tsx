@@ -10,7 +10,7 @@ export default function Home() {
         <a href="#top">Umair Jamil</a>
         <div>
           <a href="#work">Work</a>
-          <a href="#contact">Contact</a>
+          <a className="nav-cta" href="#contact">Hire me</a>
         </div>
       </nav>
 
