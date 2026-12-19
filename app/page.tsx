@@ -2,6 +2,8 @@ import { CopyEmail } from "@/components/CopyEmail";
 import { work } from "@/data/work";
 import { experience } from "@/data/experience";
 import { disciplines } from "@/data/disciplines";
+import { CraftButton, CraftButtonIcon, CraftButtonLabel } from "@/components/ui/craft-button";
+import { ArrowUpRightIcon } from "lucide-react";
 
 export default function Home() {
   return (
@@ -10,7 +12,14 @@ export default function Home() {
         <a href="#top">Umair Jamil</a>
         <div>
           <a href="#work">Work</a>
-          <a className="nav-cta" href="#contact">Hire me</a>
+          <CraftButton asChild>
+            <a className="!text-primary-foreground" href="#contact">
+              <CraftButtonLabel>Hire me</CraftButtonLabel>
+              <CraftButtonIcon>
+                <ArrowUpRightIcon className="size-3 stroke-2 transition-transform duration-500 group-hover/button:rotate-45" />
+              </CraftButtonIcon>
+            </a>
+          </CraftButton>
         </div>
       </nav>
 
