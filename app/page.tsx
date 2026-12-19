@@ -23,7 +23,7 @@ export default function Home() {
       </p>
 
       <CraftButton asChild>
-        <a className="!text-primary-foreground mt-6 mb-10" href="#contact">
+        <a className="!text-primary-foreground mt-4 mb-10" href="#contact">
           <CraftButtonLabel>Hire me</CraftButtonLabel>
           <CraftButtonIcon>
             <ArrowUpRightIcon className="size-3 stroke-2 transition-transform duration-500 group-hover/button:rotate-45" />
