@@ -8,10 +8,84 @@ const figtree = Instrument_Sans({
   variable: "--font-instrument-sans",
 });
 
+const siteUrl = "https://umairjamil.vercel.app";
+const description =
+  "Umair Jamil is a software engineer building AI products from idea to launch: mobile apps, backends and AI features end to end.";
+
 export const metadata: Metadata = {
-  title: "Umair — Software Engineer",
-  description:
-    "Software engineer building AI products from idea to launch. I build mobile apps, backends and AI features end to end.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Umair Jamil — Software Engineer & Founder",
+    template: "%s | Umair Jamil",
+  },
+  description,
+  applicationName: "Umair Jamil",
+  authors: [{ name: "Umair Jamil", url: siteUrl }],
+  creator: "Umair Jamil",
+  keywords: [
+    "Umair Jamil",
+    "software engineer",
+    "AI products",
+    "mobile app developer",
+    "Flutter",
+    "React Native",
+    "Next.js",
+    "LLM integration",
+    "backend engineer",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    url: siteUrl,
+    siteName: "Umair Jamil",
+    title: "Umair Jamil — Software Engineer & Founder",
+    description,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title: "Umair Jamil — Software Engineer & Founder",
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Umair Jamil",
+      inLanguage: "en",
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Umair Jamil",
+      url: siteUrl,
+      jobTitle: "Software Engineer",
+      description,
+      knowsAbout: [
+        "AI products",
+        "Large language models",
+        "Mobile app development",
+        "Flutter",
+        "React Native",
+        "Node.js",
+        "Django",
+        "PostgreSQL",
+        "Next.js",
+      ],
+      worksFor: { "@type": "Organization", name: "Invogue Solutions", url: "https://invoguesolutions.com/" },
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -28,7 +102,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={figtree.variable}>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
