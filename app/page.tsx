@@ -14,7 +14,7 @@ export default function Home() {
         </div>
       </nav>
 
-      <h1>Software engineer building AI products from idea to launch.</h1>
+      <h1>Umair Jamil: software engineer building AI products from idea to launch.</h1>
       <p className="lead">
         I build mobile apps, backends and AI features end to end. Currently
         working remotely and building my own tools & startups.

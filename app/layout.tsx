@@ -2,11 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
-const figtree = Instrument_Sans({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-instrument-sans",
 });
+
 
 const siteUrl = "https://umairjamil.vercel.app";
 const description =
@@ -27,9 +28,8 @@ export const metadata: Metadata = {
     "software engineer",
     "AI products",
     "mobile app developer",
-    "Flutter",
-    "React Native",
-    "Next.js",
+    "AI features",
+    "end-to-end software builder",
     "LLM integration",
     "backend engineer",
   ],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Umair Jamil — Software Engineer & Founder",
     description,
   },
@@ -66,22 +66,32 @@ const personJsonLd = {
       publisher: { "@id": `${siteUrl}/#person` },
     },
     {
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}/#profilepage`,
+      url: siteUrl,
+      name: "Umair Jamil — Software Engineer & Founder",
+      inLanguage: "en",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${siteUrl}/#person` },
+      mainEntity: { "@id": `${siteUrl}/#person` },
+    },
+    {
       "@type": "Person",
       "@id": `${siteUrl}/#person`,
       name: "Umair Jamil",
+      alternateName: "Umair",
       url: siteUrl,
+      image: `${siteUrl}/opengraph-image`,
+      mainEntityOfPage: { "@id": `${siteUrl}/#profilepage` },
       jobTitle: "Software Engineer",
       description,
       knowsAbout: [
         "AI products",
         "Large language models",
         "Mobile app development",
-        "Flutter",
-        "React Native",
-        "Node.js",
-        "Django",
-        "PostgreSQL",
-        "Next.js",
+        "Backend development",
+        "Web application development",
+        "AI integration",
       ],
       worksFor: { "@type": "Organization", name: "Invogue Solutions", url: "https://invoguesolutions.com/" },
       sameAs: [
@@ -107,7 +117,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={figtree.variable}>
+    <html lang="en" className={instrumentSans.variable}>
       <body>
         <script
           type="application/ld+json"
