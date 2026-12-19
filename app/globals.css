@@ -312,3 +312,14 @@ button:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 3px;
 }
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--line);
+  --color-primary: var(--fg);
+  --color-primary-foreground: var(--bg);
+  --color-accent: var(--line);
+  --color-accent-foreground: var(--fg);
+  --color-ring: var(--muted);
+}
