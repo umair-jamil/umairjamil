@@ -12,14 +12,7 @@ export default function Home() {
         <a href="#top">Umair Jamil</a>
         <div>
           <a href="#work">Work</a>
-          <CraftButton asChild>
-            <a className="!text-primary-foreground" href="#contact">
-              <CraftButtonLabel>Hire me</CraftButtonLabel>
-              <CraftButtonIcon>
-                <ArrowUpRightIcon className="size-3 stroke-2 transition-transform duration-500 group-hover/button:rotate-45" />
-              </CraftButtonIcon>
-            </a>
-          </CraftButton>
+          <a href="#contact">Contact</a>
         </div>
       </nav>
 
@@ -28,6 +21,15 @@ export default function Home() {
         I build mobile apps, backends and AI features end to end. Currently
         working remotely and building my own tools & startups.
       </p>
+
+      <CraftButton asChild>
+        <a className="!text-primary-foreground mt-6 mb-10" href="#contact">
+          <CraftButtonLabel>Hire me</CraftButtonLabel>
+          <CraftButtonIcon>
+            <ArrowUpRightIcon className="size-3 stroke-2 transition-transform duration-500 group-hover/button:rotate-45" />
+          </CraftButtonIcon>
+        </a>
+      </CraftButton>
 
       <section id="work">
         <h2>Projects</h2>
